@@ -1,0 +1,36 @@
+{
+    "title": "Input schema of the Remote Work Board Aggregator",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "startUrls": {
+            "title": "Start URLs",
+            "type": "array",
+            "description": "URLs to start with. Provide listing/search pages for remote-only job boards.",
+            "editor": "requestListSources",
+            "prefill": [
+                {
+                    "url": "https://weworkremotely.com"
+                },
+                {
+                    "url": "https://remoteok.com"
+                },
+                {
+                    "url": "https://remotive.com"
+                }
+            ]
+        },
+        "sites": {
+            "title": "Sites to tag",
+            "type": "array",
+            "description": "Optional list of source tags to attach to results for filtering.",
+            "default": ["weworkremotely", "remoteok", "remotive"]
+        },
+        "maxRequestsPerCrawl": {
+            "title": "Max Requests per Crawl",
+            "type": "integer",
+            "description": "Maximum number of requests that can be made by this crawler.",
+            "default": 300
+        }
+    }
+}
